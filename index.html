@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f5ef">
+    <meta name="description" content="Review a sports centre notice against its class timetable and prepare an update for families.">
+    <title>ClassPatch — Class change review</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.mjs" type="module"></script>
+  </head>
+  <body>
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="icon-mark" viewBox="0 0 24 24">
+        <path d="M5 4v16M19 4v16M3 9h18M3 15h18M9 6v12M15 6v12" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-arrow" viewBox="0 0 24 24">
+        <path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-external" viewBox="0 0 24 24">
+        <path d="M7 17 17 7m-9 0h9v9" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4 10-10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="11" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.55"/>
+        <path d="M15 4H7a2 2 0 0 0-2 2v10" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </svg>
+
+    <header class="site-header">
+      <div class="frame site-header-inner">
+        <a class="brand" href="./" aria-label="ClassPatch home">
+          <span class="brand-icon"><svg aria-hidden="true"><use href="#icon-mark"></use></svg></span>
+          <span>ClassPatch</span>
+        </a>
+        <a class="header-link" href="#sources">Source records <svg aria-hidden="true"><use href="#icon-arrow"></use></svg></a>
+      </div>
+    </header>
+
+    <main class="frame">
+      <section class="intro" aria-labelledby="page-title">
+        <h1 id="page-title">Class change review</h1>
+        <p>Check which sessions a notice affects before you update families.</p>
+      </section>
+
+      <section class="notice" aria-labelledby="notice-title">
+        <time class="date-tile" id="notice-date" hidden>
+          <span id="notice-month"></span>
+          <strong id="notice-day"></strong>
+          <span id="notice-weekday"></span>
+        </time>
+        <div class="notice-text">
+          <p class="meta" id="notice-venue"></p>
+          <h2 id="notice-title">Class notice</h2>
+          <a id="notice-source" class="text-link" target="_blank" rel="noopener noreferrer" hidden>
+            Read the source notice <svg aria-hidden="true"><use href="#icon-external"></use></svg>
+          </a>
+        </div>
+        <button class="button button-primary notice-action" id="review-notice" data-action="analyze" type="button" disabled>
+          Preview change <svg aria-hidden="true"><use href="#icon-arrow"></use></svg>
+        </button>
+      </section>
+
+      <div class="workspace">
+        <section class="panel schedule-panel" aria-labelledby="schedule-title">
+          <div class="panel-head">
+            <div>
+              <h2 id="schedule-title" tabindex="-1">Class timetable</h2>
+              <p id="schedule-subtitle">Sample class and drop-in sessions.</p>
+            </div>
+            <span class="timezone" id="schedule-zone"></span>
+          </div>
+          <div class="schedule-list" id="schedule-list"></div>
+          <div class="review-summary" id="review-summary" hidden>
+            <p id="review-outcome"></p>
+            <p id="review-makeup"></p>
+          </div>
+        </section>
+
+        <section class="panel approval-panel" aria-labelledby="family-title">
+          <div class="panel-head">
+            <div>
+              <h2 id="family-title">Family update</h2>
+              <p id="family-instruction">Preview the change to prepare a message.</p>
+            </div>
+            <span id="approval-badge" class="status status-open" hidden>Approved</span>
+          </div>
+          <div class="message-preview" id="message-preview" hidden>
+            <label for="family-message" id="message-label">Draft for families</label>
+            <textarea id="family-message" rows="6" readonly></textarea>
+          </div>
+          <div class="approval-actions" id="approval-actions" hidden>
+            <button class="button button-primary" id="approve-change" data-action="approve" type="button">
+              Approve change <svg aria-hidden="true"><use href="#icon-check"></use></svg>
+            </button>
+          </div>
+          <div class="export-actions" id="export-actions" hidden>
+            <button class="button button-primary" id="copy-update" data-action="copy" type="button">
+              Copy update <svg aria-hidden="true"><use href="#icon-copy"></use></svg>
+            </button>
+            <button class="button button-secondary" id="download-calendar" data-action="calendar" type="button">
+              Download .ics <svg aria-hidden="true"><use href="#icon-download"></use></svg>
+            </button>
+            <p class="calendar-note">Import the file into a separate calendar to review the revised schedule.</p>
+          </div>
+          <p class="feedback" id="feedback" role="status"></p>
+        </section>
+      </div>
+
+      <section class="sources" id="sources" aria-labelledby="sources-title">
+        <h2 id="sources-title">Source records</h2>
+        <div class="source-list">
+          <a id="source-notice" target="_blank" rel="noopener noreferrer" hidden><span>Holiday notice</span><svg aria-hidden="true"><use href="#icon-external"></use></svg></a>
+          <a id="source-schedule" target="_blank" rel="noopener noreferrer" hidden><span>Published timetable</span><svg aria-hidden="true"><use href="#icon-external"></use></svg></a>
+          <a id="source-catalogue" target="_blank" rel="noopener noreferrer" hidden><span>Public course catalogue</span><svg aria-hidden="true"><use href="#icon-external"></use></svg></a>
+        </div>
+      </section>
+      <noscript><p>JavaScript is needed to preview and export the calendar.</p></noscript>
+    </main>
+
+    <footer class="site-footer frame"><p>Independent demo based on publicly available records.</p></footer>
+  </body>
+</html>
